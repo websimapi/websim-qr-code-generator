@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QR Code Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Simple QR code generator from any URL">
+  <script type="importmap">
+  {
+    "imports": {
+      "qrcode": "https://esm.sh/qrcode@1.5.1"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>QR Code Generator</h1>
+      <p class="sub">Enter a URL or text and generate a downloadable QR code.</p>
+    </header>
+
+    <form id="form" class="controls" onsubmit="return false;">
+      <label class="field">
+        <input id="input" type="url" placeholder="https://example.com" autocomplete="off" />
+      </label>
+
+      <div class="row">
+        <label class="small">
+          Size
+          <input id="size" type="range" min="128" max="1024" value="300" />
+        </label>
+
+        <label class="small">
+          Error level
+          <select id="ecLevel">
+            <option value="L">L (7%)</option>
+            <option value="M" selected>M (15%)</option>
+            <option value="Q">Q (25%)</option>
+            <option value="H">H (30%)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="generate" class="btn primary">Generate</button>
+        <button id="download" class="btn" disabled>Download PNG</button>
+        <button id="copy" class="btn" disabled>Copy Image</button>
+      </div>
+    </form>
+
+    <section class="preview" aria-live="polite">
+      <div id="canvasWrap">
+        <!-- QR canvas/img will be inserted here -->
+      </div>
+      <p id="note" class="note">No QR generated yet.</p>
+    </section>
+
+    <footer class="footer">
+      <small>Minimal, privacy-friendly — generation happens in your browser.</small>
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
